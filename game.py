@@ -13,8 +13,8 @@ blue=(0,100,255)
 red=(255,0,0)
 
 #character coordinates
-x=375
-y=275
+first_x=375
+first_y=275
 
 #enemy coordinates
 ex=375
@@ -28,6 +28,10 @@ right=True
 first_x=375
 second_x=first_x-chunk
 third_x=first_x-chunk-chunk
+
+
+second_y= first_y
+third_y=second_y
 while running:
        for event in pygame.event.get():
               if event.type==pygame.QUIT:
@@ -40,9 +44,14 @@ while running:
        if keys[pygame.K_RIGHT]:
                      x+=move
        if keys[pygame.K_UP]:
-                     y-=move
+
+                     first_y-=move
+                     third_x=second_x
+                     second_x=first_x
+                     
+                     
        if keys[pygame.K_DOWN]:
-                     y+=move
+                     first_y+=move
                      
        screen.fill(white)
        
